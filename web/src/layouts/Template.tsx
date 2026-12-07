@@ -4,6 +4,8 @@ import { useColorMode } from "@chakra-ui/react";
 import { Center, Spinner } from "@chakra-ui/react";
 import clsx from "clsx";
 
+import ShutdownNotice from "@/components/ShutdownNotice";
+
 import Header from "./Header";
 
 import useGlobalStore from "@/pages/globalStore";
@@ -27,6 +29,7 @@ export default function TemplateLayout() {
       >
         <Header className="max-w-screen-xl" />
       </div>
+      {!loading && <ShutdownNotice />}
       <div className="overflow-auto">
         <div
           className={clsx("fixed bottom-0 left-0 right-0 top-0 -z-40", !darkMode && "bg-white")}

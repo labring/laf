@@ -3,6 +3,7 @@ import { AiFillHeart } from "react-icons/ai";
 import { Outlet } from "react-router-dom";
 import { Center, Spinner } from "@chakra-ui/react";
 
+import ShutdownNotice from "@/components/ShutdownNotice";
 import i18n from "@/utils/i18n";
 
 import Warn from "./RealNameWarn";
@@ -60,6 +61,7 @@ export default function BasicLayout() {
   return (
     <div>
       <Header className="m-auto max-w-screen-xl" />
+      {!loading && <ShutdownNotice />}
       <div className="pb-10">
         {loading ? (
           <Center style={{ minHeight: 500 }}>

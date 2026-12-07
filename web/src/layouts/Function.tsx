@@ -4,6 +4,7 @@ import { Badge, Center, Spinner, useColorMode } from "@chakra-ui/react";
 import { useQuery } from "@tanstack/react-query";
 import clsx from "clsx";
 
+import ShutdownNotice from "@/components/ShutdownNotice";
 import { APP_PHASE_STATUS, APP_STATUS, COLOR_MODE, Pages } from "@/constants/index";
 
 import { ApplicationControllerFindOne } from "@/apis/v1/applications";
@@ -60,6 +61,13 @@ export default function FunctionLayout() {
         bottom: 0,
       }}
     >
+      {!loading && currentApp?.appid && (
+        <div className="pointer-events-none fixed left-0 right-0 top-0 z-[1000]">
+          <div className="pointer-events-auto">
+            <ShutdownNotice />
+          </div>
+        </div>
+      )}
       {loading || !currentApp?.appid ? (
         <Center height={200}>
           <Spinner />
